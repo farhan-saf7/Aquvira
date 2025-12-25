@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQUATER | Pure Water, Perfected</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* -----------------------------------------------------------
+           CSS VARIABLES & RESET
+           ----------------------------------------------------------- */
+        :root {
+            /* Palette: Deep Ocean & Premium Tech */
+            --primary: #006D77;
+            /* Rich Teal */
+            --primary-light: #83C5BE;
+            /* Soft Foam */
+            --primary-fade: rgba(0, 109, 119, 0.05);
+
+            --secondary: #0F1C2E;
+            /* Navy Black (High Contrast) */
+            --text-body: #334155;
+            /* Slate Grey (Readable) */
+
+            --bg-body: #FFFFFF;
+            --bg-soft: #F1F5F9;
+            /* Cool Grey Tint */
+
+            --success: #2E7D32;
+            --warning: #B45309;
+            --neutral: #94a3b8;
+            /* For placeholders */
+
+            /* Geometry & Spacing */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 50px;
+
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 20px 40px rgba(0, 109, 119, 0.15);
+
+            --font-main: 'Inter', sans-serif;
+            --container-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-body);
+            background-color: var(--bg-body);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            /* Added padding for top promo bar */
+            padding-top: 40px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: var(--secondary);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: var(--radius-md);
+        }
+
+        /* -----------------------------------------------------------
+           UTILITIES
+           ----------------------------------------------------------- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #00818A);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 109, 119, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 109, 119, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(0, 109, 119, 0.2);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: var(--primary-fade);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .btn-danger-text {
+            color: #ef4444;
+            background: none;
+            border: none;
+            font-size: 0.8rem;
+            text-decoration: underline;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, var(--primary), #2A9D8F);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* -----------------------------------------------------------
+           PROMO BAR
+           ----------------------------------------------------------- */
+        .promo-bar {
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            font-size: 0.85rem;
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1001;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        /* -----------------------------------------------------------
+           HEADER (Glassmorphism)
+           ----------------------------------------------------------- */
+        header {
+            position: fixed;
+            /* Moved down to accommodate promo bar */
+            top: 40px;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 20px 0;
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--secondary);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* -----------------------------------------------------------
+           HERO SECTION
+           ----------------------------------------------------------- */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 100px;
+            background: linear-gradient(to right, #ffffff 30%, rgba(255, 255, 255, 0.85) 100%),
+                url('https://www.amazon.ae/AQUATER-Multi-Function-Handheld-Sprinkler-Multiple/dp/B0FYXWN67J/ref=sr_1_5?dib=eyJ2IjoiMSJ9.N6Tmuj0X_bHabyg9WDew-dDv9TTbTg7qMDE2owlyQ-dShaVbEm2gzZw1oGqY3TAaWoPX4nHQMfSTMHNuY9NEYweIu3j7VoLm-by49MNYA7UirR-wrAb55ZuOecyK3P95Pn7xPaJcBfmtM-UwO-mhWV_K_HqEOyCDii5B-xrxgJal2vfRrgSbCJM_8LyfYaR37wa1EqfQaDrx7GHN0QM0TDf69f-bxzmsyWehnHTuZpgtTr2Pcn0W_PPcwjTSm7rlCHrX4mkzvoJzvWMMHRTUpcH0THg1TAcI-PfBS70HzPw.2U3vGy33SntDL9Ke0XN79-8XS9r8VTej_rVIW7M8Thg&dib_tag=se&keywords=AQUATER&qid=1766666166&sr=8-5');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(131, 197, 190, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            color: var(--secondary);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--text-body);
+            max-width: 90%;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: var(--primary-fade);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(40px);
+            transform: scale(0.9);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: scale(0.9);
+            }
+
+            50% {
+                transform: scale(1.0);
+            }
+
+            100% {
+                transform: scale(0.9);
+            }
+        }
+
+        /* -----------------------------------------------------------
+           TRUST STRIP
+           ----------------------------------------------------------- */
+        .trust-strip {
+            padding: 40px 0;
+            border-bottom: 1px solid #E2E8F0;
+            background: white;
+        }
+
+        .logos-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            opacity: 0.8;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-body);
+        }
+
+        /* -----------------------------------------------------------
+           PRODUCT SHOWCASE & NEW CATEGORY SURFACES
+           ----------------------------------------------------------- */
+        .category-wrapper {
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 40px;
+        }
+
+        .bg-tone-1 {
+            background-color: #F8FAFC;
+        }
+
+        .bg-tone-2 {
+            background-color: rgba(0, 109, 119, 0.03);
+        }
+
+        .bg-tone-3 {
+            background-color: var(--bg-soft);
+        }
+
+        .product-grid-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .product-grid-layout {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .product-grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid #E2E8F0;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: transparent;
+        }
+
+        /* -----------------------------------------------------------
+           NEW: INERT PLACEHOLDER STYLES
+           ----------------------------------------------------------- */
+        .product-card.inert {
+            cursor: default;
+            background: white;
+        }
+
+        .product-card.inert:hover {
+            transform: none;
+            box-shadow: none;
+            border-color: #E2E8F0;
+            /* Maintain original border */
+        }
+
+        .inert-content {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neutral);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.7;
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+        }
+
+        .badge.muted {
+            color: var(--neutral);
+            background: #f1f5f9;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            margin-bottom: 24px;
+            border-radius: var(--radius-md);
+            background: var(--bg-soft);
+        }
+
+        .product-img.grayscale {
+            filter: grayscale(100%);
+            opacity: 0.3;
+        }
+
+        .product-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+
+        .product-info h3.muted {
+            color: var(--neutral);
+        }
+
+        .product-price {
+            color: var(--primary);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .product-specs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: #64748B;
+        }
+
+        .product-detail-links {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            min-height: 20px;
+        }
+
+        .product-detail-link {
+            color: var(--text-body);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            opacity: 0.8;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .product-detail-link:hover {
+            color: var(--primary);
+            opacity: 1;
+        }
+
+        .btn-muted {
+            background: #e2e8f0;
+            color: var(--neutral);
+            cursor: default;
+            box-shadow: none;
+        }
+
+        .btn-muted:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+
+        /* -----------------------------------------------------------
+           TESTIMONIALS
+           ----------------------------------------------------------- */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testi-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid #E2E8F0;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .stars {
+            color: #F59E0B;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .testi-text {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-body);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .testi-author {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        /* -----------------------------------------------------------
+           SERVICE PROMISE STRIP
+           ----------------------------------------------------------- */
+        .service-promise-strip {
+            background: var(--bg-soft);
+            padding: 30px 0;
+            margin-top: 60px;
+            border-top: 1px solid #E2E8F0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .promise-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .promise-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .promise-icon {
+            color: var(--primary);
+            background: white;
+            padding: 8px;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* -----------------------------------------------------------
+           EDUCATIONAL COMPARISON
+           ----------------------------------------------------------- */
+        .comparison-module {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid #E2E8F0;
+            padding: 50px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .comp-visuals {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .comp-card {
+            width: 200px;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            background: var(--bg-soft);
+            position: relative;
+        }
+
+        .comp-card.aquater-style {
+            background: linear-gradient(135deg, rgba(131, 197, 190, 0.2), rgba(0, 109, 119, 0.05));
+            border: 1px solid var(--primary-light);
+        }
+
+        .water-visual {
+            width: 80px;
+            height: 100px;
+            margin: 0 auto 20px;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Tap water dirty look */
+        .water-tap {
+            background: linear-gradient(to top, #CBD5E1 0%, #E2E8F0 100%);
+            opacity: 0.6;
+        }
+
+        /* Aquater clean look */
+        .water-pure {
+            background: linear-gradient(to top, #A5F3FC 0%, #CFFAFE 100%);
+            opacity: 0.8;
+        }
+
+        .tds-badge {
+            font-family: monospace;
+            background: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* -----------------------------------------------------------
+           HOW IT WORKS (Flow)
+           ----------------------------------------------------------- */
+        .how-it-works {
+            background: var(--bg-soft);
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 60px;
+        }
+
+        /* Connecting Line */
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 100px;
+            right: 100px;
+            height: 2px;
+            background: #CBD5E1;
+            z-index: 0;
+        }
+
+        .step-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            width: 30%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-fade);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        /* -----------------------------------------------------------
+           TECH SPECS
+           ----------------------------------------------------------- */
+        .tech-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .tech-block.reversed {
+            direction: rtl;
+        }
+
+        .tech-block.reversed .tech-content {
+            direction: ltr;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--text-body);
+            font-weight: 500;
+        }
+
+        .check-icon {
+            color: white;
+            background: var(--success);
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        /* -----------------------------------------------------------
+           SUBSCRIPTION
+           ----------------------------------------------------------- */
+        .sub-card {
+            background: linear-gradient(135deg, #0F1C2E, #006D77);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(15, 28, 46, 0.3);
+        }
+
+        .sub-card h2 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .sub-card p {
+            color: #CBD5E1;
+            margin-bottom: 30px;
+        }
+
+        .toggle-container {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 30px;
+        }
+
+        .toggle-btn {
+            padding: 10px 24px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .toggle-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* -----------------------------------------------------------
+           COMPARISON TABLE
+           ----------------------------------------------------------- */
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .comparison-table th {
+            text-align: left;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .row-highlight {
+            background: var(--bg-soft);
+            border-radius: var(--radius-md);
+        }
+
+        .col-aquater {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* -----------------------------------------------------------
+           FAQ
+           ----------------------------------------------------------- */
+        .faq-section {
+            padding: 60px 0 100px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #E2E8F0;
+            margin-bottom: 10px;
+        }
+
+        .faq-question {
+            padding: 20px 0;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-icon {
+            transition: 0.3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            color: var(--text-body);
+            padding-right: 20px;
+        }
+
+        .faq-answer p {
+            padding-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        /* -----------------------------------------------------------
+           FOOTER
+           ----------------------------------------------------------- */
+        footer {
+            background: var(--bg-soft);
+            padding: 80px 0 30px;
+            color: var(--text-body);
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        /* FOOTER LEAD CAPTURE */
+        .footer-lead-capture {
+            margin-top: 20px;
+            background: white;
+            padding: 5px;
+            border-radius: var(--radius-pill);
+            display: flex;
+            border: 1px solid #E2E8F0;
+            max-width: 300px;
+        }
+
+        .footer-lead-capture input {
+            border: none;
+            padding: 10px 15px;
+            flex-grow: 1;
+            outline: none;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-main);
+        }
+
+        .footer-lead-capture button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #E2E8F0;
+            font-size: 0.9rem;
+            color: #64748B;
+        }
+
+        /* -----------------------------------------------------------
+           MODAL (Shared)
+           ----------------------------------------------------------- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 28, 46, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 2rem;
+            line-height: 1;
+            color: var(--secondary);
+            z-index: 100;
+            transition: 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: translateY(0);
+        }
+
+        /* -----------------------------------------------------------
+           PRODUCT MODAL SPECIFICS
+           ----------------------------------------------------------- */
+        /* Target the modal content ONLY when inside the product modal overlay */
+        #productModal .modal-content {
+            padding: 0;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+        }
+
+        /* Left Column: Image */
+        .pm-image-col {
+            background: #F8FAFC;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .pm-image-col img {
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+            /* Soft shadow behind product */
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.05));
+        }
+
+        /* Right Column: Details */
+        .pm-details-col {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .pm-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .pm-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .pm-desc {
+            color: var(--text-body);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* Bullet Points in Modal */
+        .pm-features {
+            margin-bottom: 30px;
+        }
+
+        .pm-feature-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .pm-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--primary-light);
+            border-radius: 50%;
+        }
+
+        .pm-meta {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-bottom: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /* Responsive Modal */
+        @media (max-width: 768px) {
+            #productModal .modal-content {
+                grid-template-columns: 1fr;
+                max-height: 85vh;
+                overflow-y: auto;
+            }
+
+            .pm-image-col {
+                height: 250px;
+            }
+
+            .pm-details-col {
+                padding: 30px 20px;
+            }
+
+            .pm-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* -----------------------------------------------------------
+           HYBRID CART SYSTEM (Added for Feature Request)
+           ----------------------------------------------------------- */
+
+        /* Mini-Cart Drawer (Slide-in) */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            /* Hidden initially */
+            width: 400px;
+            height: 100vh;
+            background: white;
+            z-index: 2500;
+            /* Below modals, above header */
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 28, 46, 0.4);
+            z-index: 2400;
+            display: none;
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .cart-backdrop.open {
+            display: block;
+            opacity: 1;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .cart-close-btn {
+            cursor: pointer;
+            color: var(--text-body);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .cart-close-btn:hover {
+            color: var(--primary);
+        }
+
+        .cart-body {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #f1f5f9;
+            background: var(--bg-soft);
+        }
+
+        /* Cart Item Styling */
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            align-items: center;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--secondary);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .cart-qty-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+            background: white;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .qty-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .qty-val {
+            font-size: 0.9rem;
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .cart-empty-msg {
+            text-align: center;
+            color: var(--neutral);
+            margin-top: 50px;
+        }
+
+        .cart-subtotal {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        /* Full Cart Section specific overrides */
+        #fullCartModal .modal-content {
+            max-width: 800px;
+        }
+
+        @media (max-width: 480px) {
+            .cart-drawer {
+                width: 100%;
+                right: -100%;
+            }
+        }
+
+        /* -----------------------------------------------------------
+           RESPONSIVE (General)
+           ----------------------------------------------------------- */
+        @media (max-width: 768px) {
+
+            .nav-links,
+            .header-actions {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-grid,
+            .tech-block,
+            .steps-container,
+            .footer-grid,
+            .testimonial-grid,
+            .comparison-module .comp-visuals {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero {
+                padding-top: 120px;
+                text-align: center;
+            }
+
+            .steps-container::before {
+                display: none;
+            }
+
+            .step-card {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .tech-block.reversed {
+                direction: ltr;
+            }
+
+            .sub-card {
+                padding: 30px;
+            }
+
+            /* Ensure single column on mobile for product grids */
+            .product-grid-layout {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--secondary);
+            color: #fff;
+            text-align: center;
+            border-radius: var(--radius-pill);
+            padding: 16px;
+            position: fixed;
+            z-index: 4000;
+            /* Higher than modal */
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: var(--shadow-hover);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {
+                bottom: 0;
+                opacity: 0;
+            }
+
+            to {
+                bottom: 30px;
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeout {
+            from {
+                bottom: 30px;
+                opacity: 1;
+            }
+
+            to {
+                bottom: 0;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="promo-bar">
+        Free Installation Kit included with all Home Systems this week.
+    </div>
+
+    <div id="toast">Item added to cart! 💧</div>
+
+    <div class="cart-backdrop" id="cartBackdrop" onclick="toggleMiniCart()"></div>
+
+    <div class="cart-drawer" id="miniCartDrawer">
+        <div class="cart-header">
+            <span class="cart-title">Your Cart</span>
+            <span class="cart-close-btn" onclick="toggleMiniCart()">&times;</span>
+        </div>
+        <div class="cart-body" id="miniCartBody">
+            <div class="cart-empty-msg">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal:</span>
+                <span id="miniCartTotal">$0.00</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="openFullCart()">View Full
+                Cart</button>
+            <button class="btn btn-outline" style="width: 100%;" onclick="toggleMiniCart()">Keep Shopping</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="infoModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modal-body-content"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeProductModal()">&times;</span>
+
+            <div class="pm-image-col">
+                <img id="pm-img" src="" alt="">
+            </div>
+
+            <div class="pm-details-col">
+                <h2 id="pm-title" class="pm-title">Product Name</h2>
+                <div id="pm-price" class="pm-price">$0.00</div>
+                <p id="pm-desc" class="pm-desc">Description goes here.</p>
+
+                <div class="pm-features" id="pm-features">
+                </div>
+
+                <div class="pm-meta" id="pm-specs">
+                    SKU: AQT-000 • In Stock
+                </div>
+
+                <input type="hidden" id="pm-current-id" value="">
+                <button class="btn btn-primary" onclick="addCurrentModalItemToCart()">Add to Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="fullCartModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeFullCart()">&times;</span>
+            <h2 class="mb-2" style="color: var(--secondary);">Shopping Cart</h2>
+
+            <div id="fullCartBody" style="margin-bottom: 30px;">
+            </div>
+
+            <div style="border-top: 2px solid #f1f5f9; padding-top: 20px;">
+                <div class="cart-subtotal" style="font-size: 1.5rem;">
+                    <span>Total</span>
+                    <span id="fullCartTotal">$0.00</span>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 15px;">
+                    <button class="btn btn-outline" onclick="closeFullCart()">Continue Shopping</button>
+                    <button class="btn btn-primary">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+                AQUATER<span>.</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Technology</a></li>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="#">Account</a>
+                <button class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;"
+                    onclick="toggleMiniCart()">
+                    Cart (<span id="headerCartCount">0</span>)
+                </button>
+            </div>
+            <div class="mobile-toggle">☰</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Pure Water, <br><span class="text-gradient">Perfected.</span></h1>
+                <p>Experience the future of hydration with Aquater's 5-stage smart filtration. Scientifically balanced
+                    for health, taste, and sustainability.</p>
+                <div
+                    style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; @media(min-width:768px){justify-content: flex-start;}">
+                    <button class="btn btn-primary" onclick="window.location.href='#shop'">Shop Now</button>
+                    <button class="btn btn-outline">Watch Video</button>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="./images/Shower Filter.webp" alt="Aquater Smart Filter">
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-strip">
+        <div class="container">
+            <div class="logos-wrapper">
+                <div class="trust-item">✓ NSF Certified</div>
+                <div class="trust-item">✓ BPA Free</div>
+                <div class="trust-item">✓ 10,000+ Happy Families</div>
+                <div class="trust-item">✓ Eco-Friendly</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-2">
+                <h2>The Collection</h2>
+                <p>Advanced hydration solutions for modern living.</p>
+            </div>
+
+            <div class="category-wrapper bg-tone-1">
+                <div style="margin-bottom: 30px;">
+                    <h3 style="color: var(--secondary); margin-bottom: 5px;">Bathroom · Water Filtration</h3>
+                    <p style="color: #64748B;">Solutions designed to combat hard water and improve skin & hair health.
+                    </p>
+                </div>
+
+                <div class="product-grid-layout">
+                    <div class="product-card" onclick="openProductModal('shower-filter-15')">
+                        <span class="badge">Best Seller</span>
+                        <img src="./images/Shower Filter.webp" class="product-img" alt="Shower Filter">
+                        <div class="product-info">
+                            <h3>AQUATER 15-Stage Universal Shower Filter</h3>
+                            <div class="product-specs">
+                                <span>Universal Fit</span> • <span>Chrome Finish</span>
+                            </div>
+                            <div class="product-detail-links">
+                                <span class="product-detail-link"
+                                    onclick="event.stopPropagation(); openModal('tech')">Inside the Tech</span>
+                                <span class="product-detail-link"
+                                    onclick="event.stopPropagation(); openModal('dims')">Dimensions</span>
+                            </div>
+                            <span class="product-price">$35.00</span>
+                            <button class="btn btn-primary" style="width: 100%"
+                                onclick="event.stopPropagation(); addToCart('shower-filter-15')">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card inert">
+                        <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?q=80&w=500&auto=format&fit=crop"
+                            class="product-img grayscale" alt="Coming Soon">
+                        <div class="inert-content">
+                            Coming Soon
+                        </div>
+                    </div>
+
+                    <div class="product-card inert">
+                        <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?q=80&w=500&auto=format&fit=crop"
+                            class="product-img grayscale" alt="Coming Soon">
+                        <div class="inert-content">
+                            Coming Soon
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-wrapper bg-tone-2">
+                <div style="margin-bottom: 30px;">
+                    <h3 style="color: var(--secondary); margin-bottom: 5px;">Bathroom · Shower Heads</h3>
+                    <p style="color: #64748B;">Precision-engineered shower heads for pressure, comfort, and control.</p>
+                </div>
+
+                <div class="product-grid-layout">
+                    <div class="product-card" onclick="openProductModal('propeller')">
+                        <span class="badge" style="background: var(--warning); color: white;">Trending</span>
+                        <img src="./images/Turbocharged.webp" class="product-img" alt="Propeller Shower Head">
+                        <div class="product-info">
+                            <h3>AQUATER Turbocharged Propeller Shower Head</h3>
+                            <div class="product-specs">
+                                <span>High Pressure</span> • <span>360° Rotate</span>
+                            </div>
+                            <div class="product-detail-links">
+                                <span class="product-detail-link"
+                                    onclick="event.stopPropagation(); openModal('dims')">Dimensions</span>
+                            </div>
+                            <span class="product-price">$45.00</span>
+                            <button class="btn btn-primary" style="width: 100%"
+                                onclick="event.stopPropagation(); addToCart('propeller')">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" onclick="openProductModal('fixed-mount')">
+                        <img src="./images/Premium shower head.webp" class="product-img" alt="Fixed Shower Head">
+                        <div class="product-info">
+                            <h3>AQUATER Premium Fixed Wall-Mount Shower Head</h3>
+                            <div class="product-specs">
+                                <span>Rainfall Mode</span> • <span>Easy Clean</span>
+                            </div>
+                            <div class="product-detail-links">
+                                <span class="product-detail-link"
+                                    onclick="event.stopPropagation(); openModal('dims')">Dimensions</span>
+                            </div>
+                            <span class="product-price">$55.00</span>
+                            <button class="btn btn-primary" style="width: 100%"
+                                onclick="event.stopPropagation(); addToCart('fixed-mount')">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" onclick="openProductModal('handheld')">
+                        <img src="./images/piano button shower head.webp" class="product-img" alt="Handheld Shower">
+                        <div class="product-info">
+                            <h3>AQUATER Multi-Function Handheld Shower Head</h3>
+                            <div class="product-specs">
+                                <span>5 Modes</span> • <span>Massage Spray</span>
+                            </div>
+                            <div class="product-detail-links">
+                                <span class="product-detail-link"
+                                    onclick="event.stopPropagation(); openModal('dims')">Dimensions</span>
+                            </div>
+                            <span class="product-price">$65.00</span>
+                            <button class="btn btn-primary" style="width: 100%"
+                                onclick="event.stopPropagation(); addToCart('handheld')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-wrapper bg-tone-3">
+                <div style="margin-bottom: 30px;">
+                    <h3 style="color: var(--secondary); margin-bottom: 5px;">Wearable Accessories</h3>
+                    <p style="color: #64748B;">Everyday comfort accessories designed to move with you.</p>
+                </div>
+
+                <div class="product-grid-layout">
+                    <div class="product-card" onclick="openProductModal('strap')">
+                        <img src="./images/Band Strap 1.webp" class="product-img" alt="Strap">
+                        <div class="product-info">
+                            <h3>AQUATER Ultra-Soft Breathable Nylon Loop Strap</h3>
+                            <div class="product-specs">
+                                <span>Sweat Resistant</span> • <span>Adjustable</span>
+                            </div>
+                            <div class="product-detail-links">
+                                <span class="product-detail-link"
+                                    onclick="event.stopPropagation(); openModal('dims')">Size Guide</span>
+                            </div>
+                            <span class="product-price">$15.00</span>
+                            <button class="btn btn-primary" style="width: 100%"
+                                onclick="event.stopPropagation(); addToCart('strap')">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card inert">
+                        <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?q=80&w=500&auto=format&fit=crop"
+                            class="product-img grayscale" alt="Coming Soon">
+                        <div class="inert-content">
+                            Coming Soon
+                        </div>
+                    </div>
+
+                    <div class="product-card inert">
+                        <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?q=80&w=500&auto=format&fit=crop"
+                            class="product-img grayscale" alt="Coming Soon">
+                        <div class="inert-content">
+                            Coming Soon
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-padding" style="padding-bottom: 0;">
+                <div class="text-center">
+                    <h2>Hydrated & Happy</h2>
+                    <p>Join thousands upgrading their daily water.</p>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"The water tastes incredibly crisp. Installation took me literally 5
+                            minutes under the sink. Best investment for my health."</p>
+                        <p class="testi-author">Sarah J. — Austin, TX</p>
+                    </div>
+                    <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"I didn't realize how bad my tap water tasted until I tried this. The
+                            coffee I make with Aquater is on another level."</p>
+                        <p class="testi-author">Michael R. — Seattle, WA</p>
+                    </div>
+                    <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Love the design. It looks sleek on my counter and the auto-ship filters
+                            mean I never have to worry about maintenance."</p>
+                        <p class="testi-author">Elena D. — Miami, FL</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-promise-strip">
+                <div class="promise-container">
+                    <div class="promise-item">
+                        <div class="promise-icon">🛡️</div> 1-Year Comprehensive Warranty
+                    </div>
+                    <div class="promise-item">
+                        <div class="promise-icon">💬</div> 24/7 Customer Support
+                    </div>
+                    <div class="promise-item">
+                        <div class="promise-icon">💰</div> 30-Day Money-Back Guarantee
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-module">
+                <h2>See the Difference</h2>
+                <p>Don't settle for contaminants. See what you're drinking.</p>
+
+                <div class="comp-visuals">
+                    <div class="comp-card">
+                        <div class="tds-badge" style="color: #64748B; border: 1px solid #CBD5E1;">TDS: 280+</div>
+                        <div class="water-visual water-tap"></div>
+                        <h4>Tap Water</h4>
+                        <p style="font-size: 0.8rem; margin-top: 10px; color: #64748B;">Chlorine, Rust, Microplastics
+                        </p>
+                    </div>
+                    <div class="comp-card aquater-style">
+                        <div class="tds-badge" style="color: var(--primary); border: 1px solid var(--primary-light);">
+                            TDS: 30</div>
+                        <div class="water-visual water-pure"></div>
+                        <h4 style="color: var(--primary);">Aquater</h4>
+                        <p style="font-size: 0.8rem; margin-top: 10px; color: var(--primary);">Pure, Mineral-Balanced
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-padding how-it-works">
+        <div class="container">
+            <div class="text-center">
+                <h2>Pure Water in 3 Steps</h2>
+                <p>Designed for simplicity and performance.</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-icon">1</div>
+                    <h3>Install in Seconds</h3>
+                    <p>No tools required. Simply attach to your faucet or plug in.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">2</div>
+                    <h3>Advanced Filtration</h3>
+                    <p>Our Nano-Carbon technology removes 99% of contaminants.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">3</div>
+                    <h3>Hydrate & Enjoy</h3>
+                    <p>Crisp, mineral-rich water on demand for you and your family.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="tech-block">
+                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=600&auto=format&fit=crop"
+                    style="width:100%; border-radius: var(--radius-lg);" alt="Tech">
+                <div class="tech-content">
+                    <h2>Medical-Grade Filtration</h2>
+                    <p class="mb-1">We don't just filter; we purify. Our proprietary membrane technology captures
+                        particles 10x smaller than standard filters.</p>
+                    <div class="feature-item"><span class="check-icon">✓</span> Removes 99.9% of Lead & Chlorine</div>
+                    <div class="feature-item"><span class="check-icon">✓</span> Retains essential minerals (Ca, Mg)
+                    </div>
+                    <div class="feature-item"><span class="check-icon">✓</span> Microplastic Defense</div>
+                </div>
+            </div>
+
+            <div class="tech-block reversed">
+                <img src="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?q=80&w=600&auto=format&fit=crop"
+                    style="width:100%; border-radius: var(--radius-lg);" alt="App">
+                <div class="tech-content">
+                    <h2>Smart Hydration Tracking</h2>
+                    <p class="mb-1">The Aquater App syncs with your device to track water quality and filter life in
+                        real-time.</p>
+                    <div class="feature-item"><span class="check-icon">✓</span> Real-time TDS Monitoring</div>
+                    <div class="feature-item"><span class="check-icon">✓</span> Auto-Ship Filter Replacements</div>
+                    <div class="feature-item"><span class="check-icon">✓</span> Daily Hydration Goals</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container mb-2">
+        <div class="sub-card">
+            <h2>Subscribe & Save</h2>
+            <p>Join the Hydration Club. Never run out of clean water again.</p>
+
+            <div class="toggle-container">
+                <div class="toggle-btn" onclick="toggleSub(this, 'onetime')">One-Time</div>
+                <div class="toggle-btn active" onclick="toggleSub(this, 'sub')">Subscribe (-20%)</div>
+            </div>
+
+            <div id="price-display" style="font-size: 2.5rem; font-weight: 700; margin-bottom: 20px;">
+                $199 <span style="font-size: 1rem; opacity: 0.8; font-weight: 400">/ year</span>
+            </div>
+
+            <button class="btn" style="background: white; color: var(--primary);">Start My Subscription</button>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #fafafa;">
+        <div class="container">
+            <div class="text-center mb-2">
+                <h2>Why Choose Aquater?</h2>
+            </div>
+            <div
+                style="background: white; border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-soft);">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th class="col-aquater">AQUATER</th>
+                            <th style="color: #94a3b8;">Generic Filters</th>
+                            <th style="color: #94a3b8;">Bottled Water</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-highlight">
+                            <td><strong>Filtration Level</strong></td>
+                            <td class="col-aquater">0.0001 Micron</td>
+                            <td style="color: #64748B;">5.0 Micron</td>
+                            <td style="color: #64748B;">Varies</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lead Removal</strong></td>
+                            <td class="col-aquater">99.9%</td>
+                            <td style="color: #64748B;">~50%</td>
+                            <td style="color: #64748B;">Unknown</td>
+                        </tr>
+                        <tr class="row-highlight">
+                            <td><strong>Annual Cost</strong></td>
+                            <td class="col-aquater">$0.12 / gallon</td>
+                            <td style="color: #64748B;">$0.30 / gallon</td>
+                            <td style="color: #64748B;">$4.00 / gallon</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Plastic Waste</strong></td>
+                            <td class="col-aquater">Zero</td>
+                            <td style="color: #64748B;">Moderate</td>
+                            <td style="color: #64748B;">High</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="faq-section">
+                <div class="text-center mb-2">
+                    <h2>Common Questions</h2>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How often do I need to replace the filters?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>For optimal performance, the pre-filter should be changed every 6 months, and the RO membrane
+                            every 12 months. Our smart app will notify you exactly when it's time.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Does it remove fluoride?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. Our multi-stage filtration process removes up to 98% of fluoride, along with heavy
+                            metals like lead and mercury.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How hard is installation?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We've designed Aquater for DIY simplicity. Most customers install the countertop unit in 2
+                            minutes and the under-sink unit in less than 15 minutes. No plumber required.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What is the maintenance cost?
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The annual filter cost is approximately $120/year, which breaks down to about $0.33 per day
+                            for unlimited purified water.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo mb-1">AQUATER<span>.</span></div>
+                    <p>Redefining how the world drinks water. Sustainable, smart, and pure.</p>
+
+                    <div style="margin-top: 20px;">
+                        <p style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px;">Join the Wave — Get 10% off
+                        </p>
+                        <form class="footer-lead-capture" onsubmit="event.preventDefault(); showToast('Subscribed!');">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">Join</button>
+                        </form>
+                    </div>
+
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">Home Systems</a></li>
+                        <li><a href="#">Pitchers</a></li>
+                        <li><a href="#">Filters</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Technology</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Installation</a></li>
+                        <li><a href="#">Warranty</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Aquater Inc. Made with ❤️ for hydration.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ---------------------------------------------------------
+        // DATA STORE
+        // ---------------------------------------------------------
+        const productData = {
+            'shower-filter-15': {
+                title: 'AQUATER 15-Stage Universal Shower Filter',
+                price: 35.00,
+                desc: 'Transform your daily shower into a spa-like experience. Our 15-stage filter removes chlorine, heavy metals, and impurities.',
+                features: ['Universal ½” thread', 'No tools required', '6 month filter life', 'Chrome finish'],
+                specs: 'Weight: 1.2lb • Material: ABS Chrome • Flow Rate: 2.5 GPM',
+                img: 'https://images.unsplash.com/photo-1556912173-3db9963ee790?q=80&w=500&auto=format&fit=crop'
+            },
+            'propeller': {
+                title: 'Turbocharged Propeller Shower Head',
+                price: 45.00,
+                desc: 'Boost low water pressure instantly. The unique internal propeller increases velocity while reducing water consumption.',
+                features: ['High-Pressure Turbo Fan', 'One-touch stop button', '360-degree rotation', 'Micro-nozzle technology'],
+                specs: 'Material: Stainless Steel + ABS • Connection: Standard',
+                img: 'https://images.unsplash.com/photo-1595183428383-a9d023903102?q=80&w=500&auto=format&fit=crop'
+            },
+            'fixed-mount': {
+                title: 'Premium Fixed Wall-Mount Shower Head',
+                price: 55.00,
+                desc: 'A luxury rainfall experience. Designed with self-cleaning silicone nozzles to prevent lime scale buildup.',
+                features: ['8-inch wide coverage', 'Anti-clog nozzles', 'Angle adjustable', 'Polished Chrome finish'],
+                specs: 'Diameter: 8 inches • Install: Wall Arm',
+                img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=500&auto=format&fit=crop'
+            },
+            'handheld': {
+                title: 'Multi-Function Handheld Shower Head',
+                price: 65.00,
+                desc: 'Versatility meets performance. Switch between 5 spray modes including Mist, Massage, and Power Rain.',
+                features: ['5 Spray Modes', '72-inch flexible hose', 'Ergonomic grip', 'Easy-clean faceplate'],
+                specs: 'Hose Length: 6ft • Modes: 5 • Finish: Brushed Nickel',
+                img: 'https://images.unsplash.com/photo-1634629451991-039c94754756?q=80&w=500&auto=format&fit=crop'
+            },
+            'strap': {
+                title: 'Ultra-Soft Breathable Nylon Loop Strap',
+                price: 15.00,
+                desc: 'Designed for active lifestyles. This strap is lightweight, breathable, and dries instantly after a swim or shower.',
+                features: ['Double-layer nylon weave', 'Hook-and-loop fastener', 'Sweat-wicking', 'Machine washable'],
+                specs: 'Size: 20mm / 22mm • Material: Woven Nylon',
+                img: 'https://images.unsplash.com/photo-1559563458-527698bf5295?q=80&w=500&auto=format&fit=crop'
+            }
+        };
+
+        // ---------------------------------------------------------
+        // CART LOGIC
+        // ---------------------------------------------------------
+        let cart = JSON.parse(localStorage.getItem('aquaterCart')) || [];
+
+        function saveCart() {
+            localStorage.setItem('aquaterCart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(productId) {
+            const product = productData[productId];
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    qty: 1,
+                    price: product.price,
+                    title: product.title,
+                    img: product.img
+                });
+            }
+            saveCart();
+            showToast('Item added to cart! 💧');
+
+            // Open cart logic if desired, for now just toast
+            // toggleMiniCart(); 
+        }
+
+        function updateQty(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    saveCart();
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+        }
+
+        function updateCartUI() {
+            // Update Headers
+            const count = cart.reduce((acc, item) => acc + item.qty, 0);
+            const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            document.getElementById('headerCartCount').innerText = count;
+            document.getElementById('miniCartTotal').innerText = '$' + total.toFixed(2);
+            document.getElementById('fullCartTotal').innerText = '$' + total.toFixed(2);
+
+            // Render Mini Cart
+            renderCartItems('miniCartBody', false);
+            // Render Full Cart
+            renderCartItems('fullCartBody', true);
+        }
+
+        function renderCartItems(containerId, isFullCart) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="cart-empty-msg">Your cart is empty.</div>';
+                return;
+            }
+
+            cart.forEach(item => {
+                const itemHTML = `
+                    <div class="cart-item">
+                        <img src="${item.img}" class="cart-item-img" alt="${item.title}">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.title}</div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                            <div class="cart-qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('${item.id}', -1)">-</button>
+                                <span class="qty-val">${item.qty}</span>
+                                <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+                                ${isFullCart ? `<button class="btn-danger-text" style="margin-left:15px" onclick="removeFromCart('${item.id}')">Remove</button>` : ''}
+                            </div>
+                        </div>
+                        ${!isFullCart ? `<button class="cart-close-btn" style="font-size:1.2rem;" onclick="removeFromCart('${item.id}')">&times;</button>` : ''}
+                    </div>
+                `;
+                container.innerHTML += itemHTML;
+            });
+        }
+
+        // Initialize Cart UI on Load
+        updateCartUI();
+
+
+        // ---------------------------------------------------------
+        // UI INTERACTION (Drawers & Modals)
+        // ---------------------------------------------------------
+
+        // Mini Cart Drawer
+        function toggleMiniCart() {
+            const drawer = document.getElementById('miniCartDrawer');
+            const backdrop = document.getElementById('cartBackdrop');
+
+            if (drawer.classList.contains('open')) {
+                drawer.classList.remove('open');
+                backdrop.classList.remove('open');
+                setTimeout(() => backdrop.style.display = 'none', 300);
+            } else {
+                backdrop.style.display = 'block';
+                // slight delay to allow display:block to apply before opacity transition
+                setTimeout(() => {
+                    drawer.classList.add('open');
+                    backdrop.classList.add('open');
+                }, 10);
+            }
+        }
+
+        // Full Cart Modal
+        function openFullCart() {
+            toggleMiniCart(); // Close mini cart
+            const modal = document.getElementById('fullCartModal');
+            modal.classList.add('open');
+        }
+
+        function closeFullCart() {
+            document.getElementById('fullCartModal').classList.remove('open');
+        }
+
+        // Add to cart from Product Modal specific logic
+        function addCurrentModalItemToCart() {
+            const currentId = document.getElementById('pm-current-id').value;
+            if (currentId) {
+                addToCart(currentId);
+                closeProductModal();
+            }
+        }
+
+        // Toast Notification
+        function showToast(msg) {
+            var x = document.getElementById("toast");
+            x.innerText = msg || "Item added to cart! 💧";
+            x.className = "show";
+            setTimeout(function () { x.className = x.className.replace("show", ""); }, 3000);
+        }
+
+        // Subscription Toggle Logic
+        function toggleSub(elem, type) {
+            document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+            elem.classList.add('active');
+
+            const priceDisplay = document.getElementById('price-display');
+            if (type === 'sub') {
+                priceDisplay.innerHTML = '$199 <span style="font-size: 1rem; opacity: 0.8; font-weight: 400">/ year</span>';
+            } else {
+                priceDisplay.innerHTML = '$249 <span style="font-size: 1rem; opacity: 0.8; font-weight: 400">/ once</span>';
+            }
+        }
+
+        // FAQ Accordion Logic
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+
+        // ---------------------------------------------------------
+        // GENERIC INFO MODAL (For "Dimensions" / "Tech" text links)
+        // ---------------------------------------------------------
+        const infoModal = document.getElementById('infoModal');
+        const modalBody = document.getElementById('modal-body-content');
+
+        function openModal(type) {
+            infoModal.classList.add('open');
+            if (type === 'tech') {
+                modalBody.innerHTML = `
+                    <h2 style="margin-bottom: 20px; color: var(--secondary);">Inside the Tech</h2>
+                    <p style="margin-bottom: 20px;">Our 5-Stage filtration process ensures every drop is perfect.</p>
+                    <div style="background: var(--bg-soft); padding: 20px; border-radius: var(--radius-md); text-align: center;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom: 10px; font-weight: 600; font-size: 0.9rem;">
+                            <span>Step 1: Sediment</span> <span>&rarr;</span> 
+                            <span>Step 2: Carbon</span> <span>&rarr;</span>
+                            <span>Step 3: RO</span>
+                        </div>
+                        <div style="margin-top: 15px; font-size: 0.9rem; text-align: left;">
+                            <strong>Final Stage:</strong> Coconut Shell Carbon + Mineral Stone Addition for taste and alkaline balance.
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'dims') {
+                modalBody.innerHTML = `
+                    <h2 style="margin-bottom: 20px; color: var(--secondary);">Dimensions & Fitment</h2>
+                    <p style="margin-bottom: 20px;">Check if Aquater fits your space.</p>
+                    <div style="background: var(--bg-soft); padding: 20px; border-radius: var(--radius-md);">
+                        <ul style="list-style: disc; padding-left: 20px; line-height: 2;">
+                            <li><strong>Height:</strong> 15.5 inches (39.4 cm)</li>
+                            <li><strong>Width:</strong> 6 inches (15.2 cm)</li>
+                            <li><strong>Depth:</strong> 17 inches (43 cm)</li>
+                            <li><strong>Weight:</strong> 12 lbs (Dry)</li>
+                            <li><strong>Install Type:</strong> Standard Under-Sink or Countertop Adapter</li>
+                        </ul>
+                    </div>
+                `;
+            }
+        }
+
+        function closeModal() {
+            infoModal.classList.remove('open');
+        }
+
+        // ---------------------------------------------------------
+        // PRODUCT DETAILS MODAL LOGIC
+        // ---------------------------------------------------------
+        const productModal = document.getElementById('productModal');
+
+        function openProductModal(productId) {
+            const data = productData[productId];
+
+            if (!data) return;
+
+            // 1. Populate Text Data
+            document.getElementById('pm-title').innerText = data.title;
+            document.getElementById('pm-price').innerText = '$' + data.price.toFixed(2);
+            document.getElementById('pm-desc').innerText = data.desc;
+            document.getElementById('pm-specs').innerText = `SKU: ${productId.toUpperCase()} • ${data.specs}`;
+
+            // Store ID for button click
+            document.getElementById('pm-current-id').value = productId;
+
+            // 2. Populate Image
+            document.getElementById('pm-img').src = data.img;
+
+            // 3. Populate Feature List (Dynamic HTML)
+            const featuresContainer = document.getElementById('pm-features');
+            featuresContainer.innerHTML = ''; // Clear old features
+            data.features.forEach(feat => {
+                const row = document.createElement('div');
+                row.className = 'pm-feature-row';
+                row.innerHTML = `<span class="pm-dot"></span>${feat}`;
+                featuresContainer.appendChild(row);
+            });
+
+            // 4. Show Modal
+            productModal.classList.add('open');
+        }
+
+        function closeProductModal() {
+            productModal.classList.remove('open');
+        }
+
+        // Close on ESC key or Click Outside
+        window.onclick = function (event) {
+            if (event.target == infoModal) closeModal();
+            if (event.target == productModal) closeProductModal();
+            if (event.target == document.getElementById('fullCartModal')) closeFullCart();
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === "Escape") {
+                closeModal();
+                closeProductModal();
+                closeFullCart();
+                // Close drawer if open
+                const drawer = document.getElementById('miniCartDrawer');
+                if (drawer.classList.contains('open')) toggleMiniCart();
+            }
+        });
+
+    </script>
+</body>
+
+</html>
