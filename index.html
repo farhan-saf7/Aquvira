@@ -1431,6 +1431,179 @@
                 opacity: 0;
             }
         }
+        /* -----------------------------------------------------------
+           GLOBAL VIDEO MODAL STYLES (Added)
+           ----------------------------------------------------------- */
+        #globalVideoModal .modal-content {
+            padding: 0;
+            width: 90%;
+            max-width: 900px;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #globalVideoModal .pm-video-wrapper {
+            width: 100%;
+            height: 100%;
+        }
+
+        #globalVideoModal video {
+            object-fit: cover;
+        }
+        /* -----------------------------------------------------------
+           GALLERY SLIDER STYLES (ADDED)
+           ----------------------------------------------------------- */
+        .pm-gallery-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            max-width: 100%;
+        }
+
+        .pm-gallery-track {
+            display: flex;
+            height: 100%;
+            width: 100%;
+            transition: transform 0.3s ease-out;
+            cursor: grab;
+        }
+
+        .pm-gallery-track:active {
+            cursor: grabbing;
+        }
+
+        .pm-gallery-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        /* ADD THIS FOR VIDEO SUPPORT */
+        .pm-gallery-slide video {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+            outline: none;
+        }
+
+        .pm-gallery-slide img {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            pointer-events: none; /* Prevent image drag interfering with swipe */
+        }
+
+        .pm-gallery-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #e2e8f0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            color: var(--secondary);
+            font-weight: bold;
+            transition: 0.2s;
+            user-select: none;
+        }
+
+        .pm-gallery-btn:hover {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .pm-gallery-btn.prev { left: 10px; }
+        .pm-gallery-btn.next { right: 10px; }
+
+        .pm-gallery-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .pm-gallery-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .pm-gallery-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        /* CUSTOM VIDEO PLAY BUTTON */
+        .pm-video-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .pm-play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none; /* Allows click to pass through to wrapper */
+        }
+
+        /* The Play Triangle Icon */
+        .pm-play-overlay::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 0;
+            border-left: 22px solid white;
+            border-top: 14px solid transparent;
+            border-bottom: 14px solid transparent;
+            margin-left: 4px; /* Optical centering */
+        }
+
+        .pm-video-wrapper:hover .pm-play-overlay {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* Hide overlay when video is playing */
+        .pm-video-wrapper.playing .pm-play-overlay {
+            opacity: 0;
+        }
     </style>
 </head>
 
@@ -1476,6 +1649,14 @@
 
             <div class="pm-image-col">
                 <img id="pm-img" src="" alt="">
+                
+                <div id="pm-gallery" class="pm-gallery-wrapper" style="display: none;">
+                    <div class="pm-gallery-track" id="pm-gallery-track">
+                        </div>
+                    <div class="pm-gallery-btn prev" id="pm-gallery-prev">&lt;</div>
+                    <div class="pm-gallery-btn next" id="pm-gallery-next">&gt;</div>
+                    <div class="pm-gallery-dots" id="pm-gallery-dots"></div>
+                </div>
             </div>
 
             <div class="pm-details-col">
@@ -1606,7 +1787,7 @@
                     </div>
 
                     <div class="product-card inert">
-                        <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?q=80&w=500&auto=format&fit=crop"
+                        <img src="./images/Shower Filter.webp"
                             class="product-img grayscale" alt="Coming Soon">
                         <div class="inert-content">
                             Coming Soon
@@ -1614,7 +1795,7 @@
                     </div>
 
                     <div class="product-card inert">
-                        <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?q=80&w=500&auto=format&fit=crop"
+                        <img src="./images/Shower Filter.webp"
                             class="product-img grayscale" alt="Coming Soon">
                         <div class="inert-content">
                             Coming Soon
@@ -1709,7 +1890,7 @@
                     </div>
 
                     <div class="product-card inert">
-                        <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?q=80&w=500&auto=format&fit=crop"
+                        <img src="./images/band strap 2.webp"
                             class="product-img grayscale" alt="Coming Soon">
                         <div class="inert-content">
                             Coming Soon
@@ -1717,7 +1898,7 @@
                     </div>
 
                     <div class="product-card inert">
-                        <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?q=80&w=500&auto=format&fit=crop"
+                        <img src="./images/band strap 3.webp"
                             class="product-img grayscale" alt="Coming Soon">
                         <div class="inert-content">
                             Coming Soon
@@ -2017,6 +2198,18 @@
             </div>
         </div>
     </footer>
+    <div class="modal-overlay" id="globalVideoModal">
+        <div class="modal-content">
+            <span class="modal-close" style="color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5); z-index: 20;" onclick="closeGlobalVideo()">&times;</span>
+            
+            <div class="pm-video-wrapper" id="globalVideoWrapper" onclick="toggleVideo(this)">
+                <video id="mainBrandVideo" playsinline loop style="width: 100%; height: 100%;">
+                    <source src="./images/Shower Filter video2.mp4" type="video/mp4">
+                </video>
+                <div class="pm-play-overlay"></div>
+            </div>
+        </div>
+    </div>
 
     <script>
         // ---------------------------------------------------------
@@ -2029,7 +2222,16 @@
                 desc: 'Transform your daily shower into a spa-like experience. Our 15-stage filter removes chlorine, heavy metals, and impurities.',
                 features: ['Universal ½” thread', 'No tools required', '6 month filter life', 'Chrome finish'],
                 specs: 'Weight: 1.2lb • Material: ABS Chrome • Flow Rate: 2.5 GPM',
-                img: 'https://images.unsplash.com/photo-1556912173-3db9963ee790?q=80&w=500&auto=format&fit=crop'
+                img: './images/Shower Filter.webp',
+                // ADDED MULTI-IMAGE SUPPORT HERE
+                images: [
+                    './images/Shower Filter.webp',
+                    './images/Shower Filter2.jpeg', // Close up
+                    './images/Shower Filter3.jpeg',
+                    './images/Shower Filter4.jpeg',
+                    './images/Shower Filter5.jpeg',
+                    './images/Shower Filter Video.mp4'
+                ]
             },
             'propeller': {
                 title: 'Turbocharged Propeller Shower Head',
@@ -2037,7 +2239,9 @@
                 desc: 'Boost low water pressure instantly. The unique internal propeller increases velocity while reducing water consumption.',
                 features: ['High-Pressure Turbo Fan', 'One-touch stop button', '360-degree rotation', 'Micro-nozzle technology'],
                 specs: 'Material: Stainless Steel + ABS • Connection: Standard',
-                img: 'https://images.unsplash.com/photo-1595183428383-a9d023903102?q=80&w=500&auto=format&fit=crop'
+                img: './images/Turbocharged.webp',
+                // ADDED MULTI-IMAGE SUPPORT HERE
+                
             },
             'fixed-mount': {
                 title: 'Premium Fixed Wall-Mount Shower Head',
@@ -2045,7 +2249,7 @@
                 desc: 'A luxury rainfall experience. Designed with self-cleaning silicone nozzles to prevent lime scale buildup.',
                 features: ['8-inch wide coverage', 'Anti-clog nozzles', 'Angle adjustable', 'Polished Chrome finish'],
                 specs: 'Diameter: 8 inches • Install: Wall Arm',
-                img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=500&auto=format&fit=crop'
+                img: './images/Premium shower head.webp'
             },
             'handheld': {
                 title: 'Multi-Function Handheld Shower Head',
@@ -2053,7 +2257,7 @@
                 desc: 'Versatility meets performance. Switch between 5 spray modes including Mist, Massage, and Power Rain.',
                 features: ['5 Spray Modes', '72-inch flexible hose', 'Ergonomic grip', 'Easy-clean faceplate'],
                 specs: 'Hose Length: 6ft • Modes: 5 • Finish: Brushed Nickel',
-                img: 'https://images.unsplash.com/photo-1634629451991-039c94754756?q=80&w=500&auto=format&fit=crop'
+                img: './images/piano button shower head.webp'
             },
             'strap': {
                 title: 'Ultra-Soft Breathable Nylon Loop Strap',
@@ -2061,7 +2265,7 @@
                 desc: 'Designed for active lifestyles. This strap is lightweight, breathable, and dries instantly after a swim or shower.',
                 features: ['Double-layer nylon weave', 'Hook-and-loop fastener', 'Sweat-wicking', 'Machine washable'],
                 specs: 'Size: 20mm / 22mm • Material: Woven Nylon',
-                img: 'https://images.unsplash.com/photo-1559563458-527698bf5295?q=80&w=500&auto=format&fit=crop'
+                img: './images/Band Strap 1.webp'
             }
         };
 
@@ -2299,8 +2503,21 @@
             // Store ID for button click
             document.getElementById('pm-current-id').value = productId;
 
-            // 2. Populate Image
-            document.getElementById('pm-img').src = data.img;
+            // 2. IMAGE LOGIC (Single vs Gallery)
+            const mainImg = document.getElementById('pm-img');
+            const gallery = document.getElementById('pm-gallery');
+            
+            if (data.images && data.images.length > 1) {
+                // HAS MULTIPLE IMAGES -> INIT SLIDER
+                mainImg.style.display = 'none';
+                gallery.style.display = 'block';
+                initGallery(data.images);
+            } else {
+                // SINGLE IMAGE -> STANDARD VIEW
+                mainImg.src = data.img;
+                mainImg.style.display = 'block';
+                gallery.style.display = 'none';
+            }
 
             // 3. Populate Feature List (Dynamic HTML)
             const featuresContainer = document.getElementById('pm-features');
@@ -2318,7 +2535,153 @@
 
         function closeProductModal() {
             productModal.classList.remove('open');
+            // Reset gallery state so next open starts fresh
+            setTimeout(() => {
+                document.getElementById('pm-img').style.display = 'block';
+                document.getElementById('pm-gallery').style.display = 'none';
+            }, 300);
         }
+
+        // ---------------------------------------------------------
+        // GALLERY SWIPE LOGIC (Added)
+        // ---------------------------------------------------------
+        let currentSlide = 0;
+        let totalSlides = 0;
+        let isDragging = false;
+        let startPos = 0;
+        let currentTranslate = 0;
+        let prevTranslate = 0;
+        let animationID;
+        const track = document.getElementById('pm-gallery-track');
+
+        function initGallery(images) {
+            currentSlide = 0;
+            totalSlides = images.length;
+            prevTranslate = 0;
+            currentTranslate = 0;
+            
+            // Build Slides
+            track.innerHTML = '';
+            const dotsContainer = document.getElementById('pm-gallery-dots');
+            dotsContainer.innerHTML = '';
+
+            images.forEach((src, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'pm-gallery-slide';
+
+                // VIDEO LOGIC (CUSTOM CONTROLS)
+                if (src.endsWith('.mp4') || src.endsWith('.webm')) {
+                    slide.innerHTML = `
+                        <div class="pm-video-wrapper" onclick="toggleVideo(this)">
+                            <video playsinline loop draggable="false" style="width: 100%; height: 100%; object-fit: contain;">
+                                <source src="${src}" type="video/mp4">
+                            </video>
+                            <div class="pm-play-overlay"></div>
+                        </div>`;
+                } else {
+                    // IMAGE LOGIC
+                    slide.innerHTML = `<img src="${src}" draggable="false" alt="View ${index + 1}" onerror="this.onerror=null; this.src='https://placehold.co/400x400?text=Image+Not+Found';">`;
+                }
+                
+                track.appendChild(slide);
+
+                // Dot Logic (Remains unchanged)
+                const dot = document.createElement('div');
+                dot.className = `pm-gallery-dot ${index === 0 ? 'active' : ''}`;
+                dot.onclick = () => {
+                    currentSlide = index;
+                    updateGalleryPosition();
+                };
+                dotsContainer.appendChild(dot);
+            });
+
+            // Reset Position
+            track.style.transform = `translateX(0)`;
+
+            // Bind Navigation Buttons
+            document.getElementById('pm-gallery-prev').onclick = () => {
+                if (currentSlide > 0) currentSlide--;
+                updateGalleryPosition();
+            };
+            document.getElementById('pm-gallery-next').onclick = () => {
+                if (currentSlide < totalSlides - 1) currentSlide++;
+                updateGalleryPosition();
+            };
+
+            // Bind Swipe Events
+            // Touch
+            track.addEventListener('touchstart', touchStart);
+            track.addEventListener('touchend', touchEnd);
+            track.addEventListener('touchmove', touchMove);
+            // Mouse
+            track.addEventListener('mousedown', touchStart);
+            track.addEventListener('mouseup', touchEnd);
+            track.addEventListener('mouseleave', () => { if(isDragging) touchEnd() });
+            track.addEventListener('mousemove', touchMove);
+        }
+
+        function updateGalleryPosition() {
+            // 1. Pause any playing videos
+            document.querySelectorAll('.pm-gallery-slide video').forEach(video => {
+                video.pause();
+            });
+
+            // 2. Standard slide logic
+            currentTranslate = currentSlide * -100;
+            prevTranslate = currentTranslate;
+            track.style.transform = `translateX(${currentTranslate}%)`;
+            
+            // 3. Update Dots
+            const dots = document.querySelectorAll('.pm-gallery-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Swipe Handlers
+        function touchStart(event) {
+            isDragging = true;
+            startPos = getPositionX(event);
+            animationID = requestAnimationFrame(animation);
+            track.style.transition = 'none'; // Disable transition for instant drag
+        }
+
+        function touchMove(event) {
+            if (isDragging) {
+                const currentPosition = getPositionX(event);
+                const diff = currentPosition - startPos;
+                // Calculate percentage movement based on container width
+                const containerWidth = track.parentElement.offsetWidth;
+                const movePercent = (diff / containerWidth) * 100;
+                currentTranslate = prevTranslate + movePercent;
+            }
+        }
+
+        function touchEnd() {
+            isDragging = false;
+            cancelAnimationFrame(animationID);
+            track.style.transition = 'transform 0.3s ease-out'; // Re-enable transition
+
+            const movedBy = currentTranslate - prevTranslate;
+
+            // Threshold to change slide (e.g., 20% swipe)
+            if (movedBy < -20 && currentSlide < totalSlides - 1) currentSlide += 1;
+            if (movedBy > 20 && currentSlide > 0) currentSlide -= 1;
+
+            updateGalleryPosition();
+        }
+
+        function getPositionX(event) {
+            return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
+        }
+
+        function animation() {
+            if (isDragging) {
+                track.style.transform = `translateX(${currentTranslate}%)`;
+                requestAnimationFrame(animation);
+            }
+        }
+
 
         // Close on ESC key or Click Outside
         window.onclick = function (event) {
@@ -2335,6 +2698,74 @@
                 // Close drawer if open
                 const drawer = document.getElementById('miniCartDrawer');
                 if (drawer.classList.contains('open')) toggleMiniCart();
+            }
+        });
+
+        // ---------------------------------------------------------
+        // CUSTOM VIDEO TOGGLE LOGIC
+        // ---------------------------------------------------------
+        function toggleVideo(wrapper) {
+            const video = wrapper.querySelector('video');
+            if (video.paused) {
+                video.play();
+                wrapper.classList.add('playing');
+            } else {
+                video.pause();
+                wrapper.classList.remove('playing');
+            }
+        }
+
+        // ---------------------------------------------------------
+        // HERO "WATCH VIDEO" LOGIC (Added)
+        // ---------------------------------------------------------
+        
+        // 1. Attach click event to the existing "Watch Video" button in Hero
+        const watchBtn = document.querySelector('.hero-content .btn-outline');
+        if(watchBtn) {
+            watchBtn.addEventListener('click', function(e) {
+                e.preventDefault(); // Stop any default link behavior
+                openGlobalVideo();
+            });
+        }
+
+        const globalVideoModal = document.getElementById('globalVideoModal');
+        const mainVideo = document.getElementById('mainBrandVideo');
+        const mainVideoWrapper = document.getElementById('globalVideoWrapper');
+
+        function openGlobalVideo() {
+            if(!globalVideoModal) return;
+            globalVideoModal.classList.add('open');
+            
+            // Default: Play immediately
+            if(mainVideo) {
+                mainVideo.play();
+                mainVideoWrapper.classList.add('playing');
+            }
+        }
+
+        function closeGlobalVideo() {
+            if(!globalVideoModal) return;
+            globalVideoModal.classList.remove('open');
+            
+            // Stop video when closed
+            if(mainVideo) {
+                mainVideo.pause();
+                mainVideo.currentTime = 0; // Reset to start
+                mainVideoWrapper.classList.remove('playing');
+            }
+        }
+
+        // Close Global Video on clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target == globalVideoModal) {
+                closeGlobalVideo();
+            }
+        });
+        
+        // Update Escape key listener to include this new modal
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                if (globalVideoModal && globalVideoModal.classList.contains('open')) closeGlobalVideo();
             }
         });
 
