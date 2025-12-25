@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AQUVIRA | Pure Water, Perfected</title>
+    <link rel="icon" type="image/jpeg" href="./images/logo.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -225,11 +226,13 @@
         .logo span {
             color: var(--secondary);
         }
+
         .logo-img {
             width: 150px;
             height: 100px;
             object-fit: contain;
-}
+        }
+
         .nav-links {
             display: flex;
             gap: 40px;
@@ -1431,6 +1434,7 @@
                 opacity: 0;
             }
         }
+
         /* -----------------------------------------------------------
            GLOBAL VIDEO MODAL STYLES (Added)
            ----------------------------------------------------------- */
@@ -1455,6 +1459,7 @@
         #globalVideoModal video {
             object-fit: cover;
         }
+
         /* -----------------------------------------------------------
            GALLERY SLIDER STYLES (ADDED)
            ----------------------------------------------------------- */
@@ -1501,7 +1506,8 @@
             max-width: 100%;
             max-height: 400px;
             object-fit: contain;
-            pointer-events: none; /* Prevent image drag interfering with swipe */
+            pointer-events: none;
+            /* Prevent image drag interfering with swipe */
         }
 
         .pm-gallery-btn {
@@ -1527,11 +1533,16 @@
         .pm-gallery-btn:hover {
             background: white;
             color: var(--primary);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
 
-        .pm-gallery-btn.prev { left: 10px; }
-        .pm-gallery-btn.next { right: 10px; }
+        .pm-gallery-btn.prev {
+            left: 10px;
+        }
+
+        .pm-gallery-btn.next {
+            right: 10px;
+        }
 
         .pm-gallery-dots {
             position: absolute;
@@ -1547,7 +1558,7 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: rgba(0,0,0,0.2);
+            background: rgba(0, 0, 0, 0.2);
             cursor: pointer;
             transition: 0.2s;
         }
@@ -1556,6 +1567,7 @@
             background: var(--primary);
             transform: scale(1.2);
         }
+
         /* CUSTOM VIDEO PLAY BUTTON */
         .pm-video-wrapper {
             position: relative;
@@ -1581,7 +1593,8 @@
             justify-content: center;
             z-index: 5;
             transition: opacity 0.2s, transform 0.2s;
-            pointer-events: none; /* Allows click to pass through to wrapper */
+            pointer-events: none;
+            /* Allows click to pass through to wrapper */
         }
 
         /* The Play Triangle Icon */
@@ -1593,7 +1606,8 @@
             border-left: 22px solid white;
             border-top: 14px solid transparent;
             border-bottom: 14px solid transparent;
-            margin-left: 4px; /* Optical centering */
+            margin-left: 4px;
+            /* Optical centering */
         }
 
         .pm-video-wrapper:hover .pm-play-overlay {
@@ -1649,10 +1663,10 @@
 
             <div class="pm-image-col">
                 <img id="pm-img" src="" alt="">
-                
+
                 <div id="pm-gallery" class="pm-gallery-wrapper" style="display: none;">
                     <div class="pm-gallery-track" id="pm-gallery-track">
-                        </div>
+                    </div>
                     <div class="pm-gallery-btn prev" id="pm-gallery-prev">&lt;</div>
                     <div class="pm-gallery-btn next" id="pm-gallery-next">&gt;</div>
                     <div class="pm-gallery-dots" id="pm-gallery-dots"></div>
@@ -1787,16 +1801,14 @@
                     </div>
 
                     <div class="product-card inert">
-                        <img src="./images/Shower Filter.webp"
-                            class="product-img grayscale" alt="Coming Soon">
+                        <img src="./images/Shower Filter.webp" class="product-img grayscale" alt="Coming Soon">
                         <div class="inert-content">
                             Coming Soon
                         </div>
                     </div>
 
                     <div class="product-card inert">
-                        <img src="./images/Shower Filter.webp"
-                            class="product-img grayscale" alt="Coming Soon">
+                        <img src="./images/Shower Filter.webp" class="product-img grayscale" alt="Coming Soon">
                         <div class="inert-content">
                             Coming Soon
                         </div>
@@ -1890,16 +1902,14 @@
                     </div>
 
                     <div class="product-card inert">
-                        <img src="./images/band strap 2.webp"
-                            class="product-img grayscale" alt="Coming Soon">
+                        <img src="./images/band strap 2.webp" class="product-img grayscale" alt="Coming Soon">
                         <div class="inert-content">
                             Coming Soon
                         </div>
                     </div>
 
                     <div class="product-card inert">
-                        <img src="./images/band strap 3.webp"
-                            class="product-img grayscale" alt="Coming Soon">
+                        <img src="./images/band strap 3.webp" class="product-img grayscale" alt="Coming Soon">
                         <div class="inert-content">
                             Coming Soon
                         </div>
@@ -1915,9 +1925,10 @@
                 <div class="testimonial-grid">
                     <div class="testi-card">
                         <div class="stars">★★★★★</div>
-                        <p class="testi-text">"The water tastes incredibly crisp. Installation took me literally 5
-                            minutes under the sink. Best investment for my health."</p>
-                        <p class="testi-author">Sarah J. — Austin, TX</p>
+                        <p class="testi-text">"Honestly impressed! I can notice a clear difference. My skin feels less
+                            dry and hair feels smoother. Also love that they include extra filter, so I don’t need to
+                            worry about buying one soon."</p>
+                        <p class="testi-author">Fatima</p>
                     </div>
                     <div class="testi-card">
                         <div class="stars">★★★★★</div>
@@ -2200,8 +2211,9 @@
     </footer>
     <div class="modal-overlay" id="globalVideoModal">
         <div class="modal-content">
-            <span class="modal-close" style="color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5); z-index: 20;" onclick="closeGlobalVideo()">&times;</span>
-            
+            <span class="modal-close" style="color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5); z-index: 20;"
+                onclick="closeGlobalVideo()">&times;</span>
+
             <div class="pm-video-wrapper" id="globalVideoWrapper" onclick="toggleVideo(this)">
                 <video id="mainBrandVideo" playsinline loop style="width: 100%; height: 100%;">
                     <source src="./images/Shower Filter video2.mp4" type="video/mp4">
@@ -2241,7 +2253,7 @@
                 specs: 'Material: Stainless Steel + ABS • Connection: Standard',
                 img: './images/Turbocharged.webp',
                 // ADDED MULTI-IMAGE SUPPORT HERE
-                
+
             },
             'fixed-mount': {
                 title: 'Premium Fixed Wall-Mount Shower Head',
@@ -2506,7 +2518,7 @@
             // 2. IMAGE LOGIC (Single vs Gallery)
             const mainImg = document.getElementById('pm-img');
             const gallery = document.getElementById('pm-gallery');
-            
+
             if (data.images && data.images.length > 1) {
                 // HAS MULTIPLE IMAGES -> INIT SLIDER
                 mainImg.style.display = 'none';
@@ -2534,7 +2546,22 @@
         }
 
         function closeProductModal() {
-            productModal.classList.remove('open');
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('open');
+
+            // FIX: Find all videos in the modal, pause them, and reset the UI
+            const videos = modal.querySelectorAll('video');
+            videos.forEach(video => {
+                video.pause();
+                video.currentTime = 0; // Optional: Reset video to start
+
+                // Reset the "Play" button overlay
+                const wrapper = video.closest('.pm-video-wrapper');
+                if (wrapper) {
+                    wrapper.classList.remove('playing');
+                }
+            });
+
             // Reset gallery state so next open starts fresh
             setTimeout(() => {
                 document.getElementById('pm-img').style.display = 'block';
@@ -2559,7 +2586,7 @@
             totalSlides = images.length;
             prevTranslate = 0;
             currentTranslate = 0;
-            
+
             // Build Slides
             track.innerHTML = '';
             const dotsContainer = document.getElementById('pm-gallery-dots');
@@ -2582,7 +2609,7 @@
                     // IMAGE LOGIC
                     slide.innerHTML = `<img src="${src}" draggable="false" alt="View ${index + 1}" onerror="this.onerror=null; this.src='https://placehold.co/400x400?text=Image+Not+Found';">`;
                 }
-                
+
                 track.appendChild(slide);
 
                 // Dot Logic (Remains unchanged)
@@ -2616,22 +2643,27 @@
             // Mouse
             track.addEventListener('mousedown', touchStart);
             track.addEventListener('mouseup', touchEnd);
-            track.addEventListener('mouseleave', () => { if(isDragging) touchEnd() });
+            track.addEventListener('mouseleave', () => { if (isDragging) touchEnd() });
             track.addEventListener('mousemove', touchMove);
         }
 
         function updateGalleryPosition() {
-            // 1. Pause any playing videos
-            document.querySelectorAll('.pm-gallery-slide video').forEach(video => {
-                video.pause();
+            // FIX: Pause videos AND remove the 'playing' class to show the play button again
+            document.querySelectorAll('.pm-gallery-slide .pm-video-wrapper').forEach(wrapper => {
+                const video = wrapper.querySelector('video');
+                if (video) {
+                    video.pause();
+                }
+                wrapper.classList.remove('playing');
             });
 
-            // 2. Standard slide logic
+            // Standard slide logic
             currentTranslate = currentSlide * -100;
             prevTranslate = currentTranslate;
+            const track = document.getElementById('pm-gallery-track');
             track.style.transform = `translateX(${currentTranslate}%)`;
-            
-            // 3. Update Dots
+
+            // Update Dots
             const dots = document.querySelectorAll('.pm-gallery-dot');
             dots.forEach((dot, index) => {
                 dot.classList.toggle('active', index === currentSlide);
@@ -2706,6 +2738,12 @@
         // ---------------------------------------------------------
         function toggleVideo(wrapper) {
             const video = wrapper.querySelector('video');
+
+            // Add an event listener to reset button when video ends (runs once)
+            video.onended = function () {
+                wrapper.classList.remove('playing');
+            };
+
             if (video.paused) {
                 video.play();
                 wrapper.classList.add('playing');
@@ -2718,11 +2756,11 @@
         // ---------------------------------------------------------
         // HERO "WATCH VIDEO" LOGIC (Added)
         // ---------------------------------------------------------
-        
+
         // 1. Attach click event to the existing "Watch Video" button in Hero
         const watchBtn = document.querySelector('.hero-content .btn-outline');
-        if(watchBtn) {
-            watchBtn.addEventListener('click', function(e) {
+        if (watchBtn) {
+            watchBtn.addEventListener('click', function (e) {
                 e.preventDefault(); // Stop any default link behavior
                 openGlobalVideo();
             });
@@ -2733,22 +2771,22 @@
         const mainVideoWrapper = document.getElementById('globalVideoWrapper');
 
         function openGlobalVideo() {
-            if(!globalVideoModal) return;
+            if (!globalVideoModal) return;
             globalVideoModal.classList.add('open');
-            
+
             // Default: Play immediately
-            if(mainVideo) {
+            if (mainVideo) {
                 mainVideo.play();
                 mainVideoWrapper.classList.add('playing');
             }
         }
 
         function closeGlobalVideo() {
-            if(!globalVideoModal) return;
+            if (!globalVideoModal) return;
             globalVideoModal.classList.remove('open');
-            
+
             // Stop video when closed
-            if(mainVideo) {
+            if (mainVideo) {
                 mainVideo.pause();
                 mainVideo.currentTime = 0; // Reset to start
                 mainVideoWrapper.classList.remove('playing');
@@ -2756,14 +2794,14 @@
         }
 
         // Close Global Video on clicking outside
-        window.addEventListener('click', function(event) {
+        window.addEventListener('click', function (event) {
             if (event.target == globalVideoModal) {
                 closeGlobalVideo();
             }
         });
-        
+
         // Update Escape key listener to include this new modal
-        document.addEventListener('keydown', function(event) {
+        document.addEventListener('keydown', function (event) {
             if (event.key === "Escape") {
                 if (globalVideoModal && globalVideoModal.classList.contains('open')) closeGlobalVideo();
             }
