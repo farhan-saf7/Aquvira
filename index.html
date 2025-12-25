@@ -14,15 +14,18 @@
            CSS VARIABLES & RESET
            ----------------------------------------------------------- */
         :root {
-            /* Palette: Deep Ocean & Premium Tech */
-            --primary: #006D77;
-            /* Rich Teal */
-            --primary-light: #83C5BE;
-            /* Soft Foam */
-            --primary-fade: rgba(0, 109, 119, 0.05);
+            /* Palette: Updated based on Logo (Royal Blue to Cyan) */
+            --primary: #1E4E9E;
+            /* "Aqu" Royal Blue */
+            --primary-light: #00AEEF;
+            /* "Vira" Cyan Blue */
+            --primary-dark: #153A78;
+            /* Darker shade for contrast */
 
-            --secondary: #0F1C2E;
-            /* Navy Black (High Contrast) */
+            --primary-fade: rgba(30, 78, 158, 0.05);
+
+            --secondary: #0B1729;
+            /* Deep Navy (High Contrast) */
             --text-body: #334155;
             /* Slate Grey (Readable) */
 
@@ -42,7 +45,8 @@
             --radius-pill: 50px;
 
             --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
-            --shadow-hover: 0 20px 40px rgba(0, 109, 119, 0.15);
+            /* Updated shadow color to match blue theme */
+            --shadow-hover: 0 20px 40px rgba(30, 78, 158, 0.15);
 
             --font-main: 'Inter', sans-serif;
             --container-width: 1200px;
@@ -116,19 +120,20 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary), #00818A);
+            /* Updated Gradient: Royal Blue -> Cyan */
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
             color: white;
-            box-shadow: 0 4px 15px rgba(0, 109, 119, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 174, 239, 0.3);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 109, 119, 0.4);
+            box-shadow: 0 8px 25px rgba(0, 174, 239, 0.4);
         }
 
         .btn-outline {
             background: transparent;
-            border: 2px solid rgba(0, 109, 119, 0.2);
+            border: 2px solid rgba(30, 78, 158, 0.2);
             color: var(--primary);
             font-weight: 600;
         }
@@ -170,7 +175,8 @@
         }
 
         .text-gradient {
-            background: linear-gradient(to right, var(--primary), #2A9D8F);
+            /* Updated Text Gradient: Royal Blue -> Cyan */
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -266,6 +272,7 @@
         .hero {
             padding-top: 160px;
             padding-bottom: 100px;
+            /* Updated hero background overlay to be neutral/blue-ish */
             background: linear-gradient(to right, #ffffff 30%, rgba(255, 255, 255, 0.85) 100%),
                 url('https://www.amazon.ae/AQUVIRA-Multi-Function-Handheld-Sprinkler-Multiple/dp/B0FYXWN67J/ref=sr_1_5?dib=eyJ2IjoiMSJ9.N6Tmuj0X_bHabyg9WDew-dDv9TTbTg7qMDE2owlyQ-dShaVbEm2gzZw1oGqY3TAaWoPX4nHQMfSTMHNuY9NEYweIu3j7VoLm-by49MNYA7UirR-wrAb55ZuOecyK3P95Pn7xPaJcBfmtM-UwO-mhWV_K_HqEOyCDii5B-xrxgJal2vfRrgSbCJM_8LyfYaR37wa1EqfQaDrx7GHN0QM0TDf69f-bxzmsyWehnHTuZpgtTr2Pcn0W_PPcwjTSm7rlCHrX4mkzvoJzvWMMHRTUpcH0THg1TAcI-PfBS70HzPw.2U3vGy33SntDL9Ke0XN79-8XS9r8VTej_rVIW7M8Thg&dib_tag=se&keywords=AQUVIRA&qid=1766666166&sr=8-5');
             background-size: cover;
@@ -281,7 +288,8 @@
             right: -100px;
             width: 600px;
             height: 600px;
-            background: radial-gradient(circle, rgba(131, 197, 190, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+            /* Updated blob color to match light blue */
+            background: radial-gradient(circle, rgba(0, 174, 239, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
             border-radius: 50%;
             z-index: 0;
             pointer-events: none;
@@ -382,7 +390,8 @@
         }
 
         .bg-tone-2 {
-            background-color: rgba(0, 109, 119, 0.03);
+            /* Updated to use primary color tint */
+            background-color: rgba(0, 174, 239, 0.03);
         }
 
         .bg-tone-3 {
@@ -654,7 +663,8 @@
         }
 
         .comp-card.aquvira-style {
-            background: linear-gradient(135deg, rgba(131, 197, 190, 0.2), rgba(0, 109, 119, 0.05));
+            /* Updated comparison card to match blue theme */
+            background: linear-gradient(135deg, rgba(0, 174, 239, 0.1), rgba(30, 78, 158, 0.05));
             border: 1px solid var(--primary-light);
         }
 
@@ -788,7 +798,8 @@
            SUBSCRIPTION
            ----------------------------------------------------------- */
         .sub-card {
-            background: linear-gradient(135deg, #0F1C2E, #006D77);
+            /* Updated Gradient: Navy -> Royal Blue -> Cyan hint */
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
             color: white;
             border-radius: var(--radius-lg);
             padding: 60px;
@@ -1719,7 +1730,7 @@
             </div>
             <nav>
                 <ul class="nav-links">
-                    <li><a href="#">Shop</a></li>
+                    <li><a href='#shop'>Shop</a></li>
                     <li><a href="#">Technology</a></li>
                     <li><a href="#">Our Story</a></li>
                     <li><a href="#">Support</a></li>
@@ -1779,7 +1790,7 @@
                     </p>
                 </div>
 
-                <div class="product-grid-layout">
+                <div id="filters" class="product-grid-layout">
                     <div class="product-card" onclick="openProductModal('shower-filter-15')">
                         <span class="badge">Best Seller</span>
                         <img src="./images/Shower Filter.webp" class="product-img" alt="Shower Filter">
@@ -1816,7 +1827,7 @@
                 </div>
             </div>
 
-            <div class="category-wrapper bg-tone-2">
+            <div id="pitchers" class="category-wrapper bg-tone-2">
                 <div style="margin-bottom: 30px;">
                     <h3 style="color: var(--secondary); margin-bottom: 5px;">Bathroom · Shower Heads</h3>
                     <p style="color: #64748B;">Precision-engineered shower heads for pressure, comfort, and control.</p>
@@ -1879,7 +1890,7 @@
 
             <div class="category-wrapper bg-tone-3">
                 <div style="margin-bottom: 30px;">
-                    <h3 style="color: var(--secondary); margin-bottom: 5px;">Wearable Accessories</h3>
+                    <h3 id="accessories" style="color: var(--secondary); margin-bottom: 5px;">Wearable Accessories</h3>
                     <p style="color: #64748B;">Everyday comfort accessories designed to move with you.</p>
                 </div>
 
@@ -2180,9 +2191,9 @@
                     <h4>Shop</h4>
                     <ul>
                         <li><a href="#">Home Systems</a></li>
-                        <li><a href="#">Pitchers</a></li>
-                        <li><a href="#">Filters</a></li>
-                        <li><a href="#">Accessories</a></li>
+                        <li><a href="#pitchers">Pitchers</a></li>
+                        <li><a href="#filters">Filters</a></li>
+                        <li><a href="#accessories">Accessories</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">

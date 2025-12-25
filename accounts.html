@@ -5,24 +5,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account | AQUVIRA</title>
+    <link rel="icon" type="image/jpeg" href="./images/logo.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* REUSED CORE VARIABLES */
+        /* -----------------------------------------------------------
+           CSS VARIABLES (Updated to Blue/Cyan Theme)
+           ----------------------------------------------------------- */
         :root {
-            --primary: #006D77;
-            --primary-light: #83C5BE;
-            --primary-fade: rgba(0, 109, 119, 0.05);
-            --secondary: #0F1C2E;
+            /* Palette: Royal Blue to Cyan */
+            --primary: #1E4E9E;
+            /* Royal Blue */
+            --primary-light: #00AEEF;
+            /* Cyan */
+            --primary-fade: rgba(30, 78, 158, 0.05);
+
+            --secondary: #0B1729;
+            /* Deep Navy */
             --text-body: #334155;
+
             --bg-body: #FFFFFF;
             --bg-soft: #F1F5F9;
+
             --radius-md: 16px;
             --radius-lg: 24px;
             --radius-pill: 50px;
+
             --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
-            --shadow-hover: 0 20px 40px rgba(0, 109, 119, 0.15);
+            --shadow-hover: 0 20px 40px rgba(30, 78, 158, 0.15);
+
             --font-main: 'Inter', sans-serif;
         }
 
@@ -63,11 +75,10 @@
         .brand-logo {
             width: 400px;
             height: 150px;
-            object-fit: cover;
+            object-fit: contain;
             border-radius: var(--radius-md);
             margin-bottom: 24px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
-            border: 1px solid #f1f5f9;
+            /* Removed border/shadow from logo itself for cleaner look with new logo */
         }
 
         h1 {
@@ -86,7 +97,7 @@
         }
 
         .text-gradient {
-            background: linear-gradient(to right, var(--primary), #2A9D8F);
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -112,19 +123,19 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary), #00818A);
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
             color: white;
-            box-shadow: 0 4px 15px rgba(0, 109, 119, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 174, 239, 0.3);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 109, 119, 0.4);
+            box-shadow: 0 8px 25px rgba(0, 174, 239, 0.4);
         }
 
         .btn-outline {
             background: transparent;
-            border: 2px solid rgba(0, 109, 119, 0.2);
+            border: 2px solid rgba(30, 78, 158, 0.2);
             color: var(--primary);
         }
 
