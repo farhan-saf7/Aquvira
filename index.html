@@ -1928,6 +1928,52 @@
                 </div>
             </div>
 
+            <div class="category-wrapper bg-tone-2" style="background-color: #f0f4f8;"> <div style="margin-bottom: 30px;">
+                    <h3 style="color: var(--secondary); margin-bottom: 5px;">Health & Wellness</h3>
+                    <p style="color: #64748B;">Korean aromatherapy filtration for glowing skin and hair.</p>
+                </div>
+
+                <div class="product-grid-layout">
+                    <div class="product-card" onclick="openProductModal('lemon-filter')">
+                        <img src="./images/Aromatherapy 1.jpg" class="product-img" alt="Lemon Filter">
+                        <div class="product-info">
+                            <h3>Aromatherapy Vitamin C Lemon Shower Filter</h3>
+                            <div class="product-specs">
+                                <span>Vitamin C</span> • <span>Lemon</span>
+                            </div>
+                            <div class="product-detail-links">
+                                <a href="https://amzn.eu/d/095kvVd9" target="_blank" class="product-detail-link" onclick="event.stopPropagation();">View on Amazon</a>
+                            </div>
+                            <span class="product-price">AED 43.61</span>
+                            <button class="btn btn-primary" style="width: 100%"
+                                onclick="event.stopPropagation(); addToCart('lemon-filter')">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" onclick="openProductModal('lavender-filter')">
+                        <img src="./images/Aromatherapy 2.jpg" class="product-img" alt="Lavender Filter">
+                        <div class="product-info">
+                            <h3>Aromatherapy Lavender Shower Filter</h3>
+                            <div class="product-specs">
+                                <span>Wellness</span> • <span>Lavender</span>
+                            </div>
+                            <div class="product-detail-links">
+                                <a href="https://amzn.eu/d/0f8RBfdk" target="_blank" class="product-detail-link" onclick="event.stopPropagation();">View on Amazon</a>
+                            </div>
+                            <span class="product-price">AED 46.28</span>
+                            <button class="btn btn-primary" style="width: 100%"
+                                onclick="event.stopPropagation(); addToCart('lavender-filter')">Add to Cart</button>
+                        </div>
+                    </div>
+                     <div class="product-card inert">
+                        <img src="./images/Aromatherapy 1.jpg" class="product-img grayscale" alt="Coming Soon">
+                        <div class="inert-content">
+                            Coming Soon
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="section-padding" style="padding-bottom: 0;">
                 <div class="text-center">
                     <h2>Hydrated & Happy</h2>
@@ -2289,6 +2335,22 @@
                 features: ['Double-layer nylon weave', 'Hook-and-loop fastener', 'Sweat-wicking', 'Machine washable'],
                 specs: 'Size: 20mm / 22mm • Material: Woven Nylon',
                 img: './images/Band Strap 1.webp'
+            },
+            'lemon-filter': {
+                title: 'Aromatherapy Vitamin C Lemon Shower Filter',
+                price: 43.61,
+                desc: 'Removes Chlorine & Rust, Korean Water Filter for Glowing Hair & Skin, Easy to Install',
+                features: ['Vitamin C Infused', 'Lemon Aromatherapy', 'Removes Chlorine & Rust', 'Easy to Install'],
+                specs: 'AED 43.61 • Korean Technology',
+                img: 'https://m.media-amazon.com/images/I/71u96U4N4zL._AC_SL1500_.jpg'
+            },
+            'lavender-filter': {
+                title: 'Aromatherapy Lavender Shower Filter',
+                price: 46.28,
+                desc: 'Removes Chlorine & Rust, Korean Water Filter for Glowing Hair & Skin, Easy Install',
+                features: ['Lavender Essential Oil', 'Stress Relief', 'Korean Filtration', 'Skin Hydration'],
+                specs: 'AED 46.28 • Korean Technology',
+                img: 'https://m.media-amazon.com/images/I/71L9XzN-hAL._AC_SL1500_.jpg'
             }
         };
 
